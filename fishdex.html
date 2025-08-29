@@ -5,7 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fishdex - Legendary Angler</title>
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/fishdex.css">
     <link rel="icon" type="image/png" href="./assets/images/icons/fishing-logo-light-mode.png" id="favicon">
     <link rel="icon" type="image/png" href="./assets/images/icons/fishing-logo-dark-mode.png" id="favicon-dark"
           media="(prefers-color-scheme: dark)" disabled>
@@ -21,21 +24,23 @@
                 <a class="rnh-button" id="home-button" href="./"></a>
             </div>    
         </div>
-        <div style="display: flex;">
-            <div id="thumbnail-container" style="width:45vw"></div>
+        <div class="fishdex-main-content">
+            <div id="thumbnail-container"></div>
             
             <div class="gallery-container hidden">
                 <div class="gallery">
                     <div class="image-container">
                         <img id="mainImg" src="./assets/images/fishes/australian-salmon.png" alt="Current Image">
                     </div>
-                    <div>
-                        <div id="count-the-fish">
-                            Amount been caught: 0
-                        </div>
-                        <div class="all-spots-btn">
-                            <div id="show-fishing-spots" data-tooltip="tool" ></div>
-                            <div class="tooltip">show all the places have this fish.</div>
+                    <div class="fish-info">
+                        <div class="fish-stats">
+                            <div id="count-the-fish">
+                                Amount been caught: 0
+                            </div>
+                            <div class="all-spots-btn">
+                                <div id="show-fishing-spots" data-tooltip="tool"></div>
+                                <div class="tooltip">Show all the places that have this fish</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -59,6 +64,6 @@
 
 
     </div>
-    <script type="module" src="js/fishdex.js"></script>
+    <script type="module" src="./assets/js/fishdex.js"></script>
 </body>
 </html>

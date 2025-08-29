@@ -1,0 +1,607 @@
+/* ============================= GAME PAGE STYLES ============================= */
+:root {
+    --primary-bg: rgba(255, 255, 255, 0.7);
+    --hover-bg: rgba(255, 255, 255, 0.9);
+    --shadow-bg: rgba(255, 255, 255, 0.8);
+    --transition-fast: 0.2s ease;
+    --transition-medium: 0.3s ease;
+    --transition-slow: 0.5s ease;
+    --border-radius: 8px;
+    --border-radius-small: 4px;
+    --font-family: 'Montserrat', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-family);
+    background: #000;
+}
+
+/* ============================= NAVIGATION BUTTONS ============================= */
+.return-n-home {
+    display: flex;
+    position: fixed;
+    flex-direction: row;
+    top: 15px;
+    left: 15px;
+    z-index: 9999;
+    gap: 5px;
+}
+
+.rnh-button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--border-radius);
+    padding: 2px;
+    transition: all var(--transition-fast);
+}
+
+.rnh-button-container:hover {
+    background-color: rgba(0, 0, 0, 0.2);
+    transform: scale(1.05);
+}
+
+.rnh-button {
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--border-radius-small);
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    opacity: 0.8;
+    transition: opacity var(--transition-fast);
+}
+
+.rnh-button-container:hover .rnh-button {
+    opacity: 1;
+}
+
+#return-button {
+    background-image: url(../images/icons/back-black.png);
+}
+
+#home-button {
+    background-image: url(../images/icons/home-black.png);
+}
+
+/* ============================= GAME GUIDE ============================= */
+#guide-container {
+    position: fixed;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--hover-bg);
+    padding: 20px 30px;
+    border-radius: var(--border-radius);
+    z-index: 9999;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: all var(--transition-medium);
+}
+
+#guide-container.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -50%) scale(0.9);
+}
+
+.guide {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin: 8px 0;
+    gap: 15px;
+}
+
+.guide div {
+    height: 40px;
+    width: 40px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+}
+
+.guide div:hover {
+    transform: scale(1.1);
+}
+
+.guide p {
+    font-size: 20px;
+    margin: 0;
+    color: #333;
+    font-weight: 500;
+}
+
+#cast-press {
+    background-image: url(../images/icons/space-key.png);
+}
+
+#cast-click {
+    background-image: url(../images/icons/cast.png);
+}
+
+#reel-press {
+    background-image: url(../images/icons/enter-key.png);
+}
+
+#reel-click {
+    background-image: url(../images/icons/reel.png);
+}
+
+#ok-button {
+    margin-top: 15px;
+    height: 40px;
+    width: 80px;
+    font-size: 18px;
+    background-color: transparent;
+    border: 2px solid rgba(0, 0, 0, 0.3);
+    border-radius: var(--border-radius-small);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    color: #333;
+    font-weight: 500;
+}
+
+#ok-button:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+}
+
+#ok-button:active {
+    transform: translateY(0);
+}
+
+/* ============================= GAME VISUALS ============================= */
+#initial-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: 1;
+    display: block;
+}
+
+.all-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    display: none;
+}
+
+.all-video.active {
+    display: block;
+}
+
+/* ============================= GAME CONTROLS ============================= */
+.caught-fish {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    z-index: 1000;
+}
+
+#total-fish-count {
+    background-color: var(--primary-bg);
+    padding: 12px 15px;
+    border-radius: var(--border-radius);
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    min-width: 200px;
+    max-width: 300px;
+    max-height: 250px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+    text-align: left;
+}
+
+.count-header {
+    text-align: center;
+    font-size: 16px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+    padding-bottom: 8px;
+}
+
+.fish-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.fish-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.fish-item img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    border-radius: 3px;
+}
+
+.fish-item-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.fish-name {
+    font-weight: 500;
+    color: #333;
+}
+
+.fish-count {
+    font-size: 11px;
+    color: #666;
+}
+
+.button-container {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+#cast-button, 
+#reel-button {
+    background-color: var(--primary-bg);
+    border-radius: var(--border-radius);
+    padding: 10px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#cast-button:hover, 
+#reel-button:hover {
+    background-color: var(--hover-bg);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+#cast-button:active, 
+#reel-button:active {
+    transform: translateY(0);
+}
+
+.button-container img {
+    width: 60px;
+    height: 60px;
+    display: block;
+    transition: transform var(--transition-fast);
+}
+
+#cast-button:hover img, 
+#reel-button:hover img {
+    transform: scale(1.1);
+}
+
+/* ============================= MESSAGES ============================= */
+.play-forbidden {
+    position: fixed;
+    display: flex;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    align-items: center;
+    justify-content: center;
+    background-color: var(--hover-bg);
+    padding: 15px 25px;
+    border-radius: var(--border-radius);
+    z-index: 10000;
+    visibility: hidden;
+    opacity: 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: all var(--transition-medium);
+    border: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.play-forbidden.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+.play-forbidden p {
+    font-size: 18px;
+    margin: 0;
+    color: #333;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* ============================= RESPONSIVE DESIGN ============================= */
+@media screen and (max-width: 768px) {
+    .return-n-home {
+        top: 10px;
+        left: 10px;
+    }
+
+    .rnh-button-container {
+        width: 40px;
+        height: 40px;
+    }
+
+    .rnh-button {
+        width: 28px;
+        height: 28px;
+    }
+
+    #guide-container {
+        padding: 15px 20px;
+        max-width: 90vw;
+    }
+
+    .guide p {
+        font-size: 18px;
+    }
+
+    .guide div {
+        width: 35px;
+        height: 35px;
+    }
+
+    .caught-fish {
+        right: 15px;
+        bottom: 15px;
+        gap: 10px;
+    }
+
+    #total-fish-count {
+        padding: 10px 15px;
+        font-size: 14px;
+        min-width: 130px;
+    }
+
+    .button-container {
+        gap: 15px;
+    }
+
+    .button-container img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .play-forbidden {
+        max-width: 90vw;
+        padding: 12px 20px;
+    }
+
+    .play-forbidden p {
+        font-size: 16px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #guide-container {
+        padding: 12px 15px;
+    }
+
+    .guide {
+        gap: 10px;
+        margin: 5px 0;
+    }
+
+    .guide p {
+        font-size: 16px;
+    }
+
+    .guide div {
+        width: 30px;
+        height: 30px;
+    }
+
+    #ok-button {
+        height: 35px;
+        width: 70px;
+        font-size: 16px;
+    }
+
+    .caught-fish {
+        right: 10px;
+        bottom: 10px;
+    }
+    
+    #total-fish-count {
+        min-width: 180px;
+        max-width: 250px;
+        font-size: 12px;
+        padding: 10px;
+    }
+    
+    .count-header {
+        font-size: 14px;
+    }
+
+    .button-container img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .play-forbidden p {
+        font-size: 14px;
+    }
+    
+    #caught-fish-image {
+        width: 120px;
+        height: 120px;
+    }
+    
+    #caught-fish-name {
+        font-size: 20px;
+    }
+    
+    #caught-fish-message {
+        font-size: 14px;
+    }
+    
+    .fish-caught-content {
+        padding: 20px;
+    }
+}
+
+/* ============================= ANIMATIONS ============================= */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.fade-in {
+    animation: fadeIn var(--transition-slow) ease;
+}
+
+.slide-in {
+    animation: slideIn var(--transition-slow) ease;
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* ============================= FISH CAUGHT MODAL ============================= */
+.fish-caught-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 10000;
+    opacity: 0;
+    transition: opacity var(--transition-medium);
+    backdrop-filter: blur(3px);
+}
+
+.fish-caught-modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    animation: modalFadeIn var(--transition-medium) ease;
+}
+
+.fish-caught-content {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 30px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transform: scale(0.9);
+    transition: transform var(--transition-medium);
+}
+
+.fish-caught-modal.show .fish-caught-content {
+    transform: scale(1);
+}
+
+#caught-fish-image {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    margin-bottom: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+#caught-fish-name {
+    color: #2e8b57;
+    font-size: 24px;
+    margin: 15px 0 10px 0;
+}
+
+#caught-fish-message {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+#continue-fishing {
+    background: #4a90e2;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+#continue-fishing:hover {
+    background: #357abd;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.4);
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

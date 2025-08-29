@@ -1,80 +1,137 @@
-# Lengendary Angular
+# 🎣 Legendary Angler
 
-## Description
-A course project in DECO7180 - Design Computing Studio I - Interactive Technology. This is a fishing game, users are able to search for a location to get their fishing spots. If users want to reel a specfic breed, they can directly click on the Fishdex page to get the specific fishing spots.
+> An interactive fishing experience that brings Victoria's coastal waters to your screen
 
-## APIs
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Visit_Site-blue?style=for-the-badge)](https://hiufungleung.github.io/legendary-angler/)
+[![Built with](https://img.shields.io/badge/Built_with-HTML_CSS_JS-orange?style=for-the-badge)](#tech-stack)
+[![Responsive](https://img.shields.io/badge/📱_Responsive-Mobile_Friendly-green?style=for-the-badge)](#features)
 
-### weather api
-https://open-meteo.com/
+## 🌊 About
 
-### Dataset
-https://data.gov.au/data/api/3/action/datastore_search_sql?sql=SELECT \* from "d950b44e-1f02-46f0-9e59-ca14dd052770"
+**Legendary Angler** is an immersive web-based fishing game developed as a course project for **DECO7180 - Design Computing Studio I - Interactive Technology**. Explore Victoria's pristine fishing spots, catch diverse marine species, and build your ultimate fish collection.
 
-### image sources
+### 🎮 [**Play Now →**](https://hiufungleung.github.io/legendary-angler/)
 
-rainy.png
-<a href="https://www.flaticon.com/free-icons/rain" title="rain icons">Rain icons created by tulpahn - Flaticon</a>
+## ✨ Features
 
-sunny.png
-<a href="https://www.flaticon.com/free-icons/sun" title="sun icons">Sun icons created by Freepik - Flaticon</a>
+### 🗺️ **Interactive Map Experience**
+- **Smart Location Search**: Find fishing spots across Victoria with intelligent location validation
+- **Dynamic Zoom**: Automatically adjusts to show 5 nearest fishing spots with optimal viewing
+- **Mobile-Optimized**: Responsive design with touch-friendly controls and adaptive sidebar
 
-cloudy.png
-<a href="https://www.flaticon.com/free-icons/partly-cloudy" title="partly cloudy icons">Partly cloudy icons created by Freepik - Flaticon</a>
+### 🎣 **Realistic Fishing Gameplay**
+- **Weather Integration**: Real-time weather affects fishing conditions (no fishing in storms!)
+- **Timing-Based Mechanics**: Master the art of casting and reeling with precise timing
+- **Species Variety**: Discover and catch authentic Victorian marine life
 
-snowy.png
-<a href="https://www.flaticon.com/free-icons/snowy" title="snowy icons">Snowy icons created by Icongeek26 - Flaticon</a>
+### 📚 **Comprehensive Fishdex**
+- **Species Encyclopedia**: Detailed information on each fish species
+- **Catch Tracking**: Monitor your fishing achievements and collection progress
+- **Location Mapping**: Find exactly where each species can be caught
 
-thunderstorm.png
-<a href="https://www.flaticon.com/free-icons/thunderstorm" title="thunderstorm icons">Thunderstorm icons created by Freepik - Flaticon</a>
+### 📱 **Cross-Platform Design**
+- **Desktop Experience**: Hover-to-expand search, detailed tooltips, and spacious layouts
+- **Mobile Optimized**: Always-visible search bar, touch-friendly controls, and compact UI
+- **Responsive Typography**: Beautiful Montserrat font family across all devices
 
-temperature.png
-<a href="https://www.flaticon.com/free-icons/temperature" title="temperature icons">Temperature icons created by Vitaly Gorbachev - Flaticon</a>
+## 🛠️ Tech Stack
 
-side.jpg
-<a href="https://www.freepik.com/free-vector/blue-pink-halftone-background_14547742.htm#query=light%20color%20background&position=2&from_view=keyword&track=ais">Image by rawpixel.com</a> on Freepik
+- **Frontend**: HTML5, CSS3, JavaScript (ES6+)
+- **Mapping**: Leaflet.js with OpenStreetMap tiles
+- **Styling**: Custom CSS with CSS Grid and Flexbox
+- **APIs**: Open-Meteo Weather API, Australian Government Data
+- **Responsive**: Mobile-first design principles
 
-fishdex-bg.jpg
-<a href="https://www.freepik.com/free-vector/abstract-watercolor-pastel-background_20603977.htm#query=blue%20color%20background&position=0&from_view=search&track=ais">Image by Hello-Pixel</a> on Freepik
+## 🏗️ Project Structure
 
-fishdex-bg2.jpg
-<a href="https://www.freepik.com/free-vector/blue-watercolor-texture_14688978.htm?query=blue%20color%20background#from_view=detail_alsolike#position=2&query=blue%20color%20background">Image by Vectonauta</a> on Freepik
+```
+legendary-angler/
+├── 📄 index.html          # Main map interface
+├── 📄 fishdex.html        # Species encyclopedia  
+├── 📄 fishgame.html       # Interactive fishing game
+├── 📁 assets/
+│   ├── 🎨 css/            # Stylesheets
+│   ├── ⚡ js/             # JavaScript modules
+│   ├── 🖼️ images/         # Game assets & species photos
+│   └── 🎬 gamevideo/      # Fishing animations
+└── 📚 README.md
+```
 
-fishdex-bg3.jpg
-Image by <a href="https://www.freepik.com/free-vector/watercolor-blue-background_23985360.htm#from_view=detail_alsolike">Freepik</a>
+## 🔧 APIs & Data Sources
 
-back.jpg
-<a href="https://www.flaticon.com/free-icons/back" title="back icons">Back icons created by Freepik - Flaticon</a>
+### 🌤️ Weather Integration
+- **[Open-Meteo API](https://open-meteo.com/)** - Real-time weather data for accurate fishing conditions
 
-spot-list-bg.jpg
-<a href="https://www.freepik.com/free-vector/soft-colorful-watercolor-texture-decorative-background_29463531.htm#query=light%20color%20background&position=1&from_view=keyword&track=ais">Image by Creative_hat</a> on Freepik
+### 🐟 Species & Location Data  
+- **[Australian Government Data](https://data.gov.au/data/api/3/action/datastore_search_sql?sql=SELECT%20*%20from%20%22d950b44e-1f02-46f0-9e59-ca14dd052770%22)** - Official Victorian fishing spot and species information
 
-fishing-logo.png
-<a href="https://www.flaticon.com/free-icons/fishing" title="fishing icons">Fishing icons created by Victoruler - Flaticon</a>
+## 🎨 Design Credits
 
-reel-button.png
-<a href="https://www.flaticon.com/free-icons/fishing" title="fishing icons">Fishing icons created by Freepik - Flaticon</a>
+### 🌦️ Weather Icons
+- **Rain**: [tulpahn - Flaticon](https://www.flaticon.com/free-icons/rain)
+- **Sun**: [Freepik - Flaticon](https://www.flaticon.com/free-icons/sun)  
+- **Clouds**: [Freepik - Flaticon](https://www.flaticon.com/free-icons/partly-cloudy)
+- **Snow**: [Icongeek26 - Flaticon](https://www.flaticon.com/free-icons/snowy)
+- **Thunderstorm**: [Freepik - Flaticon](https://www.flaticon.com/free-icons/thunderstorm)
+- **Temperature**: [Vitaly Gorbachev - Flaticon](https://www.flaticon.com/free-icons/temperature)
 
-cast.png
-<a href="https://www.flaticon.com/free-icons/fishing-rod" title="fishing-rod icons">Fishing-rod icons created by AmethystDesign - Flaticon</a>
+### 🎮 Game Interface Icons
+- **Fishing Logo**: [Victoruler - Flaticon](https://www.flaticon.com/free-icons/fishing)
+- **Cast Button**: [AmethystDesign - Flaticon](https://www.flaticon.com/free-icons/fishing-rod)
+- **Reel Button**: [Freepik - Flaticon](https://www.flaticon.com/free-icons/fishing)
+- **Play Button**: [Freepik - Flaticon](https://www.flaticon.com/free-icons/start-button)
+- **No Fishing**: [Freepik - Flaticon](https://www.flaticon.com/free-icons/no-fishing)
 
-play-button.png
-<a href="https://www.flaticon.com/free-icons/start-button" title="start button icons">Start button icons created by Freepik - Flaticon</a>
+### 🏠 Navigation Icons
+- **Home**: [Freepik - Flaticon](https://www.flaticon.com/free-icons/home-button)
+- **Back**: [Yogi Aprelliyanto - Flaticon](https://www.flaticon.com/free-icons/camera-back)
+- **Find Fish**: [Freepik - Flaticon](https://www.flaticon.com/free-icons/map)
 
-play-forbidden.png
-<a href="https://www.flaticon.com/free-icons/no-fishing" title="no fishing icons">No fishing icons created by Freepik - Flaticon</a>
+### ⌨️ Control Icons
+- **Space Key**: [Bharat Icons - Flaticon](https://www.flaticon.com/free-icons/ui)
+- **Enter Key**: [Rahul Kaklotar - Flaticon](https://www.flaticon.com/free-icons/enter)
 
-home.png
-<a href="https://www.flaticon.com/free-icons/home-button" title="home button icons">Home button icons created by Freepik - Flaticon</a>
+### 🖼️ Background Images
+- **Sidebar Background**: [rawpixel.com - Freepik](https://www.freepik.com/free-vector/blue-pink-halftone-background_14547742.htm)
+- **Fishdex Background**: [Hello-Pixel - Freepik](https://www.freepik.com/free-vector/abstract-watercolor-pastel-background_20603977.htm)
+- **Alternative Backgrounds**: [Vectonauta](https://www.freepik.com/free-vector/blue-watercolor-texture_14688978.htm) & [Freepik](https://www.freepik.com/free-vector/watercolor-blue-background_23985360.htm)
+- **Popup Background**: [Creative_hat - Freepik](https://www.freepik.com/free-vector/soft-colorful-watercolor-texture-decorative-background_29463531.htm)
 
-back.png
-<a href="https://www.flaticon.com/free-icons/camera-back" title="camera back icons">Camera back icons created by Yogi Aprelliyanto - Flaticon</a>
+## 🚀 Getting Started
 
-find-fish.png
-<a href="https://www.flaticon.com/free-icons/map" title="map icons">Map icons created by Freepik - Flaticon</a>
+1. **Visit the Live Demo**: [https://hiufungleung.github.io/legendary-angler/](https://hiufungleung.github.io/legendary-angler/)
 
-space-key.png
-<a href="https://www.flaticon.com/free-icons/ui" title="ui icons">Ui icons created by Bharat Icons - Flaticon</a>
+2. **Or Run Locally**:
+   ```bash
+   git clone https://github.com/hiufungleung/legendary-angler.git
+   cd legendary-angler
+   # Open index.html in your browser or serve with a local server
+   ```
 
-enter-key.png
-<a href="https://www.flaticon.com/free-icons/enter" title="enter icons">Enter icons created by Rahul Kaklotar - Flaticon</a>
+## 📖 How to Play
+
+1. **🔍 Search**: Enter a Victorian location to find nearby fishing spots
+2. **📍 Explore**: Click on red markers to discover fishing locations  
+3. **🌤️ Check Weather**: Ensure conditions are suitable for fishing
+4. **🎣 Start Fishing**: Click the play button to begin your fishing adventure
+5. **⏰ Master Timing**: Cast when ready, reel when fish bite!
+6. **📚 Build Collection**: Track your catches in the comprehensive Fishdex
+
+## 🏆 Educational Value
+
+This project demonstrates:
+- **Interactive Web Development**: Modern JavaScript, responsive CSS, and HTML5
+- **API Integration**: Real-time data incorporation and processing
+- **UX/UI Design**: Mobile-first responsive design principles
+- **Geographic Data Visualization**: Interactive mapping and location services
+- **Game Mechanics**: Timing-based gameplay and progression systems
+
+---
+
+<div align="center">
+
+**🎣 [Start Your Fishing Adventure](https://hiufungleung.github.io/legendary-angler/) 🎣**
+
+*Developed with ❤️ for DECO7180 - Interactive Technology*
+
+</div>

@@ -36,7 +36,11 @@ if (gameEnv) {
 }
 
 function hideAllVideos() {
-  videos.forEach(video => video.style.display = 'none');
+  videos.forEach(video => {
+    video.style.display = 'none';
+    video.classList.remove('active');
+    video.pause();
+  });
 }
 
 function playVideo(videoId) {
@@ -45,16 +49,29 @@ function playVideo(videoId) {
   if (video) {
     video.currentTime = 0;
     video.style.display = 'block';
-    video.play();
+    video.classList.add('active');
+    
+    // Ensure video plays
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(error => {
+        console.log('Video play failed:', error);
+      });
+    }
   }
 }
 
 function hideImage() {
-  image.style.display = 'none';
+  if (image) {
+    image.style.display = 'none';
+  }
 }
 
 function showImage() {
-  image.style.display = 'block';
+  if (image) {
+    hideAllVideos();
+    image.style.display = 'block';
+  }
 }
 
 function playCastAnimation() {
@@ -135,19 +152,26 @@ function reel() {
   const timePassed = currentTime - lastClickTime;
   const biteTimePassed = currentTime - biteTime;
   let textContent;
+  let caughtFish = null;
 
   if (timePassed < 6000) {
     textContent = 'No fish caught, You reeled in too early.';
   } else if (biteTimePassed > 3000) {
     textContent = 'Too late, the fish has already escaped.';
   } else {
-    const caughtFish = getRandomFish();
+    caughtFish = getRandomFish();
     textContent = `You've caught a ${formatFishName(caughtFish)}!`;
     catchFish(caughtFish);
   }
 
   playCatchAnimation();
-  timeout = setTimeout(() => fishingStatusMsg(textContent), 2000);
+  
+  if (caughtFish) {
+    timeout = setTimeout(() => showFishCaughtModal(caughtFish), 2000);
+  } else {
+    timeout = setTimeout(() => fishingStatusMsg(textContent), 2000);
+  }
+  
   isFishing = false;
 }
 
@@ -159,11 +183,40 @@ function fishingStatusMsg(content) {
 
 function pop(info) {
   info.style.visibility = "visible";
-  setTimeout(() => info.style.visibility = 'hidden', 2000);
+  info.classList.add("show");
+  setTimeout(() => {
+    info.classList.remove("show");
+    setTimeout(() => info.style.visibility = 'hidden', 300);
+  }, 2000);
 }
 
 okButton.addEventListener('click', () => {
   document.getElementById('guide-container').style.visibility = 'hidden';
+});
+
+// Initialize fish count display
+document.addEventListener('DOMContentLoaded', () => {
+  updateTotalFishCount();
+});
+
+// Fish caught modal event listeners
+document.getElementById('continue-fishing').addEventListener('click', closeFishCaughtModal);
+
+// Close modal when clicking outside
+document.getElementById('fish-caught-modal').addEventListener('click', (e) => {
+  if (e.target.id === 'fish-caught-modal') {
+    closeFishCaughtModal();
+  }
+});
+
+// Close modal with Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const modal = document.getElementById('fish-caught-modal');
+    if (modal.classList.contains('show')) {
+      closeFishCaughtModal();
+    }
+  }
 });
 
 function catchFish(fishName) {
@@ -174,10 +227,97 @@ function catchFish(fishName) {
   updateTotalFishCount();
 }
 
+function showFishCaughtModal(fishName) {
+  const modal = document.getElementById('fish-caught-modal');
+  const fishImage = document.getElementById('caught-fish-image');
+  const fishNameEl = document.getElementById('caught-fish-name');
+  const fishMessage = document.getElementById('caught-fish-message');
+  
+  const formattedName = formatFishName(fishName);
+  fishImage.src = `./assets/images/fishes/${fishName}.png`;
+  fishImage.onerror = () => {
+    fishImage.src = './assets/images/icons/fishing-logo-light-mode.png';
+  };
+  
+  fishNameEl.textContent = `You caught a ${formattedName}!`;
+  fishMessage.textContent = 'Great catch! Keep fishing to catch more.';
+  
+  modal.style.display = 'flex';
+  setTimeout(() => {
+    modal.classList.add('show');
+  }, 50);
+  
+  // Prevent body scroll when modal is open
+  document.body.style.overflow = 'hidden';
+}
+
+function closeFishCaughtModal() {
+  const modal = document.getElementById('fish-caught-modal');
+  modal.classList.remove('show');
+  
+  setTimeout(() => {
+    modal.style.display = 'none';
+    showImage();
+  }, 300);
+  
+  // Restore body scroll
+  document.body.style.overflow = 'auto';
+}
+
 function formatFishName(fishName) {
   return fishName.replace(/-/g, " ").replace(/\b\w/g, char => char.toUpperCase());
 }
 
 function updateTotalFishCount() {
-  document.getElementById('total-fish-count').textContent = `${totalFish} Fishes Caught!`;
+  const userFishData = JSON.parse(localStorage.getItem("caught_fishes")) || {};
+  const fishEntries = Object.entries(userFishData);
+  const totalCount = Object.values(userFishData).reduce((sum, count) => sum + count, 0);
+  
+  const countHeader = document.querySelector('.count-header');
+  const fishList = document.getElementById('fish-list');
+  
+  countHeader.textContent = `${totalCount} Fish Caught!`;
+  fishList.innerHTML = '';
+  
+  if (fishEntries.length === 0) {
+    const noFish = document.createElement('div');
+    noFish.textContent = 'No fish caught yet!';
+    noFish.style.textAlign = 'center';
+    noFish.style.color = '#666';
+    noFish.style.fontStyle = 'italic';
+    fishList.appendChild(noFish);
+    return;
+  }
+  
+  fishEntries
+    .sort(([,a], [,b]) => b - a) // Sort by count descending
+    .forEach(([fishName, count]) => {
+      const fishItem = document.createElement('div');
+      fishItem.className = 'fish-item';
+      
+      const fishImg = document.createElement('img');
+      fishImg.src = `./assets/images/fishes/${fishName}.png`;
+      fishImg.onerror = () => {
+        fishImg.src = './assets/images/icons/fishing-logo-light-mode.png';
+      };
+      
+      const fishInfo = document.createElement('div');
+      fishInfo.className = 'fish-item-info';
+      
+      const fishNameDiv = document.createElement('div');
+      fishNameDiv.className = 'fish-name';
+      fishNameDiv.textContent = formatFishName(fishName);
+      
+      const fishCountDiv = document.createElement('div');
+      fishCountDiv.className = 'fish-count';
+      fishCountDiv.textContent = `Caught: ${count}`;
+      
+      fishInfo.appendChild(fishNameDiv);
+      fishInfo.appendChild(fishCountDiv);
+      
+      fishItem.appendChild(fishImg);
+      fishItem.appendChild(fishInfo);
+      
+      fishList.appendChild(fishItem);
+    });
 }

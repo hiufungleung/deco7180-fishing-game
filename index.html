@@ -5,9 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Legendary Angler</title>
-    <link rel = "stylesheet" href = "css/style.css"/>
-    <link rel="icon" type="image/png" href="/assets/images/icons/fishing-logo-light-mode.png" id="favicon">
-    <link rel="icon" type="image/png" href="/assets/images/icons/fishing-logo-dark-mode.png" id="favicon-dark" media="(prefers-color-scheme: dark)" disabled>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/main.css"/>
+    <link rel="icon" type="image/png" href="./assets/images/icons/fishing-logo-light-mode.png" id="favicon">
+    <link rel="icon" type="image/png" href="./assets/images/icons/fishing-logo-dark-mode.png" id="favicon-dark" media="(prefers-color-scheme: dark)" disabled>
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
@@ -37,8 +40,14 @@
   
 
   <div id="sidebar">
+    <button class="close-sidebar" id="close-sidebar">&times;</button>
     <div id="location">
       <h2>Location</h2>
+      <div class="location-info">
+        <div class="location-details">
+          <span id="location-name">Select a location</span>
+        </div>
+      </div>
     </div>
     
     <div id="fish-images">
@@ -78,7 +87,7 @@
 </div>
 
 
-  <script type="module" src="./js/scripts.js"></script>
+  <script type="module" src="./assets/js/scripts.js"></script>
 </body>
 
 </html>

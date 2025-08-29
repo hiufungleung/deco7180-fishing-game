@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="./css/gamecss.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/game.css">
     <link rel="icon" type="image/png" href="./assets/images/icons/fishing-logo-light-mode.png" id="favicon">
     <link rel="icon" type="image/png" href="./assets/images/icons/fishing-logo-dark-mode.png" id="favicon-dark"
           media="(prefers-color-scheme: dark)" disabled>
@@ -51,10 +54,10 @@
         <source src="./assets/gamevideo/sunny-reel.mp4" type="video/mp4">
     </video>
     <video class="all-video" id="rainy-cast-start" preload="auto">
-        <source src="./assets/gamevideo/rainy-cast-loop.mp4" type="video/mp4">
+        <source src="./assets/gamevideo/rainy-cast-start.mp4" type="video/mp4">
     </video>
     <video class="all-video" id="rainy-cast-loop" preload="auto">
-        <source src="./assets/gamevideo/rainy-cast-start.mp4" type="video/mp4">
+        <source src="./assets/gamevideo/rainy-cast-loop.mp4" type="video/mp4">
     </video>
     <video class="all-video" id="rainy-reel" preload="auto">
         <source src="./assets/gamevideo/rainy-reel.mp4" type="video/mp4">
@@ -62,7 +65,10 @@
 
 
     <div class="caught-fish">
-        <div id="total-fish-count">0 Fish Caught!</div>
+        <div id="total-fish-count" class="fish-count-summary">
+            <div class="count-header">0 Fish Caught!</div>
+            <div id="fish-list" class="fish-list"></div>
+        </div>
 
         <div class="button-container">
             <div id="cast-button"><img src="./assets/images/icons/cast.png" alt="castButton"></div>
@@ -74,8 +80,17 @@
         <p></p>
     </div>
 
+    <div id="fish-caught-modal" class="fish-caught-modal">
+        <div class="fish-caught-content">
+            <img id="caught-fish-image" src="" alt="Caught Fish">
+            <h2 id="caught-fish-name">You caught a fish!</h2>
+            <p id="caught-fish-message">Great catch!</p>
+            <button id="continue-fishing">Continue Fishing</button>
+        </div>
+    </div>
 
 
-    <script type="module" src="js/game.js"></script>
+
+    <script type="module" src="./assets/js/game.js"></script>
 </body>
 </html>
